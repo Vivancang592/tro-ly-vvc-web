@@ -6,7 +6,9 @@ Hướng dẫn dành cho VPS mới. Thư mục dự án trong tài liệu: `/www
 
 1. **Website → Add site**: nhập tên miền, chọn **PHP 8.2** trở lên, không tạo FTP.
 2. **Databases → Add database**: tạo database MySQL, charset `utf8mb4`, collation `utf8mb4_unicode_ci`. Ghi lại tên database, user, mật khẩu để điền vào `.env`.
-3. **App Store → PHP 8.2 → Settings → Install extensions**: bật đủ `fileinfo`, `mbstring`, `intl`, `zip`, `gd` (hoặc `imagick`), `pdo_mysql`, `bcmath`, `ctype`, `openssl`. Thiếu `intl` hoặc `fileinfo` thì Filament và phần tải file sẽ lỗi.
+3. **App Store → PHP 8.2 → Settings → Install extensions**: bật đủ `fileinfo`, `mbstring`, `intl`, `zip`, `gd` (hoặc `imagick`), `pdo_mysql`, `bcmath`, `ctype`, `openssl`, `curl`, `xml`.
+   - PHP bản **CLI** (lệnh `php` trong terminal, có thể là phiên bản khác bản web, ví dụ PHP 8.4) cũng phải ≥ 8.2 và có đủ các extension trên. Kiểm tra nhanh: `php -v && php -m | grep -iE 'fileinfo|mbstring|intl|zip|gd|pdo_mysql|bcmath|openssl|curl|xml'`.
+   - **Composer** phải từ bản 2.2 trở lên (Laravel 12 yêu cầu `composer-runtime-api ^2.2`). Kiểm tra: `composer --version`; nếu cũ thì chạy `composer self-update`.
 4. **Rewrite (đường dẫn đẹp)**:
    - **Apache:** dự án đã có sẵn `public/.htaccess`, chỉ cần module `mod_rewrite` đang bật.
    - **Nginx:** **Site → Config**, thêm vào block `server`:

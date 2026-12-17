@@ -22,6 +22,7 @@ fi
 
 say() { printf "\n\033[1;34m==> %s\033[0m\n" "$*"; }
 fail() { printf "\n\033[1;31mLỖI: %s\033[0m\n" "$*" >&2; exit 1; }
+trap 'printf "\n\033[1;31mScript dừng vì một lệnh phía trên bị lỗi. Xem thông báo lỗi, khắc phục rồi chạy lại: bash install.sh\033[0m\n" >&2' ERR
 
 say "Kiểm tra môi trường"
 for bin in php composer git; do
@@ -30,6 +31,31 @@ done
 
 php -r 'exit(version_compare(PHP_VERSION, "8.2.0", ">=") ? 0 : 1);' \
   || fail "Cần PHP 8.2 trở lên (đang có: $(php -v | head -n 1))."
+
+# Kiểm tra extension PHP cho bản CLI đang dùng (khác với bản PHP của website trên aaPanel).
+REQUIRED_EXTS="ctype curl dom fileinfo filter hash mbstring openssl pcre pdo pdo_mysql session tokenizer xml intl zip gd bcmath"
+MISSING_EXTS=""
+for ext in $REQUIRED_EXTS; do
+  php -r "exit(extension_loaded('$ext') ? 0 : 1);" || MISSING_EXTS="$MISSING_EXTS $ext"
+done
+
+if [ -n "$MISSING_EXTS" ]; then
+  CLI_INI="$(php --ini | grep -i 'Loaded Configuration' | sed 's/.*: *//' || true)"
+  fail "PHP CLI ($(command -v php), phiên bản $(php -r 'echo PHP_VERSION;')) đang thiếu extension:$MISSING_EXTS
+Cách sửa: vào aaPanel → App Store → PHP → Settings → Install extensions và bật các extension trên
+(hoặc sửa file ini CLI: ${CLI_INI:-php --ini}).
+Sau đó chạy lại: bash install.sh"
+fi
+
+# Laravel 12 cần Composer >= 2.2 (composer-runtime-api ^2.2).
+COMPOSER_VERSION="$(composer --version --no-ansi 2>/dev/null | grep -i 'Composer version' | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
+if [ -z "$COMPOSER_VERSION" ] || [ "$(printf '%s\n%s\n' '2.2.0' "$COMPOSER_VERSION" | sort -V | head -n 1)" != "2.2.0" ]; then
+  fail "Composer trên máy quá cũ (đang có: ${COMPOSER_VERSION:-không đọc được phiên bản}); cần từ 2.2 trở lên.
+Cách sửa:
+  composer self-update
+hoặc tải bản mới tại https://getcomposer.org/download/
+Sau đó chạy lại: bash install.sh"
+fi
 
 if [ "$IN_PLACE" = "1" ]; then
   say "1/7 Dùng mã nguồn đã có sẵn tại $APP_DIR"

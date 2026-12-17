@@ -61,7 +61,7 @@ bash install.sh
 
 - Dấu `.` ở cuối lệnh clone để tải mã nguồn vào thẳng thư mục `/www/wwwroot/vvc.ai.vn`.
 - Repo đang để private: GitHub sẽ hỏi `Username: Vivancang592` và `Password` → nhập **Personal Access Token** (quyền *Contents: Read-only*), không phải mật khẩu tài khoản.
-- Script tự làm: `composer install --no-dev` → tạo `.env` + `APP_KEY` → **dừng lại chờ** bạn điền `APP_URL`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` trong `.env` → `migrate --force` → `storage:link` + `filament:assets` → cache cấu hình/route/view → cấp quyền `storage/`, `bootstrap/cache/` → hỏi tạo tài khoản quản trị.
+- Script tự làm: kiểm tra môi trường (PHP CLI ≥ 8.2 đủ extension, Composer ≥ 2.2) → `composer install --no-dev` → tạo `.env` + `APP_KEY` → **dừng lại chờ** bạn điền `APP_URL`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` trong `.env` → `migrate --force` → `storage:link` + `filament:assets` → cache cấu hình/route/view → cấp quyền `storage/`, `bootstrap/cache/` → hỏi tạo tài khoản quản trị.
 - Sau khi xong: trỏ **Document root** của site vào `/www/wwwroot/vvc.ai.vn/public`, bật HTTPS, thêm cron mỗi phút:
   ```bash
   * * * * * cd /www/wwwroot/vvc.ai.vn && php artisan schedule:run >> /dev/null 2>&1
