@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
 # Cài đặt nhanh website Trợ Lý Vvc lên máy chủ mới (Linux / VPS).
-# Cách dùng:  bash install.sh [thư-mục-cài-đặt]
-# Mặc định cài vào /www/wwwroot/trolyvvc (aaPanel).
+# Cách dùng:
+#   - Đã clone mã nguồn:      cd /www/wwwroot/trolyvvc && bash install.sh
+#   - Chưa có mã nguồn:       bash install.sh [thư-mục-cài-đặt]   (mặc định /www/wwwroot/trolyvvc)
 set -euo pipefail
 
 REPO_URL="https://github.com/Vivancang592/tro-ly-vvc-web.git"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR="${1:-/www/wwwroot/trolyvvc}"
+IN_PLACE=0
+
+# Nếu đang chạy script ngay trong thư mục mã nguồn đã clone thì cài tại chỗ.
+if [ -f "$SCRIPT_DIR/artisan" ] && [ -d "$SCRIPT_DIR/.git" ]; then
+  IN_PLACE=1
+  APP_DIR="$SCRIPT_DIR"
+fi
 
 say() { printf "\n\033[1;34m==> %s\033[0m\n" "$*"; }
 fail() { printf "\n\033[1;31mLỖI: %s\033[0m\n" "$*" >&2; exit 1; }
@@ -18,14 +27,19 @@ done
 php -r 'exit(version_compare(PHP_VERSION, "8.2.0", ">=") ? 0 : 1);' \
   || fail "Cần PHP 8.2 trở lên (đang có: $(php -v | head -n 1))."
 
-if [ -e "$APP_DIR" ] && [ -n "$(ls -A "$APP_DIR" 2>/dev/null || true)" ]; then
-  fail "Thư mục $APP_DIR đã có dữ liệu. Chọn thư mục khác hoặc dùng update.sh để cập nhật."
-fi
+if [ "$IN_PLACE" = "1" ]; then
+  say "1/7 Dùng mã nguồn đã có sẵn tại $APP_DIR"
+  cd "$APP_DIR"
+else
+  if [ -e "$APP_DIR" ] && [ -n "$(ls -A "$APP_DIR" 2>/dev/null || true)" ]; then
+    fail "Thư mục $APP_DIR đã có dữ liệu. Chọn thư mục khác, hoặc vào thẳng thư mục đó rồi chạy: bash install.sh"
+  fi
 
-say "1/7 Tải mã nguồn từ GitHub về $APP_DIR"
-mkdir -p "$APP_DIR"
-git clone --depth 1 "$REPO_URL" "$APP_DIR"
-cd "$APP_DIR"
+  say "1/7 Tải mã nguồn từ GitHub về $APP_DIR"
+  mkdir -p "$APP_DIR"
+  git clone --depth 1 "$REPO_URL" "$APP_DIR"
+  cd "$APP_DIR"
+fi
 
 say "2/7 Cài thư viện PHP (composer install --no-dev)"
 COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction
