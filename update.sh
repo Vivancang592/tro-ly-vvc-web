@@ -3,6 +3,9 @@
 # Cách dùng:  bash update.sh [nhánh]     (mặc định: main)
 set -euo pipefail
 
+# Không để Composer hỏi "Continue as root/super user [yes]?" khi chạy bằng root.
+export COMPOSER_ALLOW_SUPERUSER=1
+
 cd "$(dirname "$0")"
 BRANCH="${1:-main}"
 

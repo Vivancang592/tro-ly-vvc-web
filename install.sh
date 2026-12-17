@@ -9,6 +9,9 @@
 #   bash install.sh /www/wwwroot/vvc.ai.vn
 set -euo pipefail
 
+# Không để Composer hỏi "Continue as root/super user [yes]?" khi chạy bằng root.
+export COMPOSER_ALLOW_SUPERUSER=1
+
 REPO_URL="https://github.com/Vivancang592/tro-ly-vvc-web.git"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR="${1:-/www/wwwroot/vvc.ai.vn}"
@@ -52,9 +55,9 @@ Sau đó chạy lại: bash install.sh"
 fi
 
 # Laravel 12 cần Composer >= 2.2 (composer-runtime-api ^2.2).
-COMPOSER_VERSION="$(php_quiet "$(command -v composer)" --version --no-ansi 2>/dev/null | grep -i 'Composer version' | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
+COMPOSER_VERSION="$(php_quiet "$(command -v composer)" --version --no-ansi < /dev/null 2>/dev/null | grep -i 'Composer version' | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
 if [ -z "$COMPOSER_VERSION" ]; then
-  COMPOSER_VERSION="$(composer --version --no-ansi 2>/dev/null | grep -i 'Composer version' | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
+  COMPOSER_VERSION="$(composer --version --no-ansi < /dev/null 2>/dev/null | grep -i 'Composer version' | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
 fi
 if [ -z "$COMPOSER_VERSION" ] || [ "$(printf '%s\n%s\n' '2.2.0' "$COMPOSER_VERSION" | sort -V | head -n 1)" != "2.2.0" ]; then
   fail "Composer trên máy quá cũ (đang có: ${COMPOSER_VERSION:-không đọc được phiên bản} tại $(command -v composer)); cần từ 2.2 trở lên.
