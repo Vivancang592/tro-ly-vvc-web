@@ -43,7 +43,9 @@ php artisan view:cache --ansi
 
 if [ "$(id -u)" = "0" ] && id www >/dev/null 2>&1; then
   chown -R www:www storage bootstrap/cache
-  chmod -R 775 storage bootstrap/cache
+  # Chỉ đặt quyền thực thi cho thư mục, file giữ 664 để không đổi mode các file .gitignore đang theo dõi.
+  find storage bootstrap/cache -type d -exec chmod 775 {} +
+  find storage bootstrap/cache -type f -exec chmod 664 {} +
 fi
 
 say "5/5 Hoàn tất cập nhật"
