@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 # Cài đặt nhanh website Trợ Lý Vvc lên máy chủ mới (Linux / VPS).
-# Cách dùng:
-#   - Đã clone mã nguồn:      cd /www/wwwroot/trolyvvc && bash install.sh
-#   - Chưa có mã nguồn:       bash install.sh [thư-mục-cài-đặt]   (mặc định /www/wwwroot/trolyvvc)
+# Cách dùng trên VPS (thư mục site phải đang trống):
+#   cd /www/wwwroot/vvc.ai.vn
+#   git clone https://github.com/Vivancang592/tro-ly-vvc-web.git .
+#   bash install.sh
+#
+# Hoặc nếu file install.sh đã có sẵn ở chỗ khác, truyền thư mục cài đặt:
+#   bash install.sh /www/wwwroot/vvc.ai.vn
 set -euo pipefail
 
 REPO_URL="https://github.com/Vivancang592/tro-ly-vvc-web.git"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP_DIR="${1:-/www/wwwroot/trolyvvc}"
+APP_DIR="${1:-/www/wwwroot/vvc.ai.vn}"
 IN_PLACE=0
 
 # Nếu đang chạy script ngay trong thư mục mã nguồn đã clone thì cài tại chỗ.

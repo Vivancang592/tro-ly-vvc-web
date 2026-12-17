@@ -2,16 +2,38 @@
 
 Tài liệu này viết cho người làm theo từng bước. Toàn bộ lệnh chạy trong thư mục gốc dự án trên VPS, trừ khi có ghi chú khác.
 
-> **Tên miền:** chưa có tên miền chính thức. Mọi chỗ ghi `https://<tên miền>` trong tài liệu này là chỗ bạn cần điền tên miền thật (ví dụ `https://trolyvvc.vn`). Sau khi có tên miền, cập nhật `APP_URL` trong `.env` và chạy lại bước 7.
+> **Thư mục dự án trên VPS:** `/www/wwwroot/vvc.ai.vn` (thay bằng đường dẫn site thật của bạn nếu khác). Sau khi có tên miền, cập nhật `APP_URL` trong `.env` và chạy lại bước 7.
 
 ## Cài nhanh bằng script
 
-Dự án có sẵn hai script chạy trong terminal, thực hiện đúng các bước bên dưới:
+Dự án có sẵn hai script chạy trong terminal, thực hiện đúng các bước bên dưới.
 
-- **Cài mới:** `bash install.sh /www/wwwroot/trolyvvc` — clone từ GitHub, cài composer, tạo `.env` + APP_KEY (dừng lại để bạn điền thông tin database/tên miền), migrate, tạo `storage:link` + `filament:assets`, cache và cấp quyền thư mục.
-- **Cập nhật mã nguồn:** `bash update.sh` (nhánh `main`) — `git pull --ff-only`, cài lại composer, migrate, làm mới `filament:assets` và cache. Script sẽ dừng nếu đang có thay đổi chưa commit.
+### Cài đặt lần đầu
 
-Sau khi chạy script vẫn cần làm thủ công: trỏ Document root vào `public/`, bật HTTPS, thêm cron `php artisan schedule:run` mỗi phút.
+Trên VPS (Terminal aaPanel hoặc SSH), thư mục site phải đang trống — nếu aaPanel đã tạo sẵn file mặc định thì xóa trước:
+
+```bash
+cd /www/wwwroot/vvc.ai.vn
+chattr -i .user.ini 2>/dev/null; rm -f index.html 404.html .htaccess .user.ini
+git clone https://github.com/Vivancang592/tro-ly-vvc-web.git .
+bash install.sh
+```
+
+- **Dấu `.` ở cuối lệnh `git clone`** để tải mã nguồn vào thẳng `/www/wwwroot/vvc.ai.vn` (không tạo thư mục con), nhờ vậy `bash install.sh` chạy được ngay sau đó.
+- Repo đang để private: GitHub hỏi `Username: Vivancang592` và `Password` → nhập Personal Access Token (quyền *Contents: Read-only*).
+- `install.sh` tự động: kiểm tra PHP ≥ 8.2 + composer + git → `composer install --no-dev` → tạo `.env` + APP_KEY (dừng lại chờ bạn điền database/tên miền) → `migrate --force` → `storage:link` + `filament:assets` → cache → chown `www` → hỏi tạo tài khoản quản trị.
+- Nếu file `install.sh` đã có sẵn ở thư mục khác, có thể chạy: `bash /đường-dẫn/install.sh /www/wwwroot/vvc.ai.vn` (script sẽ tự `git clone`).
+
+### Cập nhật mã nguồn
+
+```bash
+cd /www/wwwroot/vvc.ai.vn
+bash update.sh          # nhánh main (mặc định)
+```
+
+`update.sh` kiểm tra thay đổi cục bộ → `git pull --ff-only` → `composer install --no-dev` → `migrate --force` → làm mới `filament:assets` + cache. Script dừng nếu đang có thay đổi chưa commit.
+
+Sau khi cài xong vẫn cần làm thủ công: trỏ **Document root** vào `/www/wwwroot/vvc.ai.vn/public`, bật HTTPS, thêm cron `php artisan schedule:run` mỗi phút.
 
 ---
 
@@ -22,12 +44,17 @@ Sau khi chạy script vẫn cần làm thủ công: trỏ Document root vào `pu
 1. Chạy `composer install --no-dev --optimize-autoloader` để chắc chắn bản chạy không cần gói dev.
 2. Kiểm tra `.env.example` đã đủ các khóa cần thiết (đã cập nhật sẵn trong dự án: `APP_*`, `DB_*`, `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`, `FILESYSTEM_DISK=local`).
 3. Không đưa lên git: `.env`, `vendor/`, `storage/app/private/releases/`, `public/storage`, `node_modules/`. Các mục này đã nằm trong `.gitignore` và trong các file `.gitignore` con của `storage/`.
-4. Nén mã nguồn để chuyển lên VPS (hoặc `git clone` trực tiếp trên VPS).
+4. Trên VPS, vào thẳng thư mục site rồi clone mã nguồn vào đó rồi chạy script cài đặt (xem mục **Cài nhanh bằng script** ở trên):
+   ```bash
+   cd /www/wwwroot/vvc.ai.vn
+   git clone https://github.com/Vivancang592/tro-ly-vvc-web.git .
+   bash install.sh
+   ```
 
 ### 2. Tạo website trên aaPanel
 
 1. Vào **Website → Add site**: nhập tên miền, chọn **PHP 8.2** trở lên, không tạo FTP.
-2. Mở site vừa tạo → **Site directory** → sửa **Document root** trỏ tới thư mục `public` của dự án (ví dụ `/www/wwwroot/trolyvvc/public`). Đây là bước quan trọng: nếu để gốc là thư mục dự án thì `.env` sẽ bị tải được từ trình duyệt.
+2. Mở site vừa tạo → **Site directory** → sửa **Document root** trỏ tới thư mục `public` của dự án (ví dụ `/www/wwwroot/vvc.ai.vn/public`). Đây là bước quan trọng: nếu để gốc là thư mục dự án thì `.env` sẽ bị tải được từ trình duyệt.
 3. Vào **Databases → Add database**: tạo database MySQL, charset `utf8mb4`, collation `utf8mb4_unicode_ci`. Ghi lại tên database, user, mật khẩu để điền vào `.env`.
 4. Vào **App Store → PHP 8.2 → Settings → Install extensions**, bật đủ: `fileinfo`, `mbstring`, `intl`, `zip`, `gd` (hoặc `imagick`), `pdo_mysql`, `bcmath`, `ctype`, `openssl`. Thiếu `intl` hoặc `fileinfo` thì Filament và phần tải file sẽ lỗi.
 

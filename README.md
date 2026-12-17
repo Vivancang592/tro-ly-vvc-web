@@ -49,23 +49,34 @@ php artisan serve
 
 ## Triển khai
 
-### Cài mới nhanh (VPS Linux / aaPanel)
+### Cài đặt lần đầu trên VPS (aaPanel)
+
+Thư mục site cần đang trống (nếu aaPanel đã tạo sẵn `index.html`, `404.html`, `.htaccess` thì xóa trước: `rm -f index.html 404.html .htaccess .user.ini` — thêm `chattr -i .user.ini` nếu file bị khóa). Chạy đúng 3 lệnh:
 
 ```bash
-bash install.sh /www/wwwroot/trolyvvc
+cd /www/wwwroot/vvc.ai.vn
+git clone https://github.com/Vivancang592/tro-ly-vvc-web.git .
+bash install.sh
 ```
 
-Script tự động: clone mã nguồn từ GitHub → `composer install --no-dev` → tạo `.env` và `APP_KEY` (dừng lại chờ điền `DB_*`, `APP_URL`) → `migrate --force` → `storage:link` + `filament:assets` → cache cấu hình/route/view → cấp quyền `storage/`, `bootstrap/cache/` → gợi ý tạo tài khoản quản trị.
+- Dấu `.` ở cuối lệnh clone để tải mã nguồn vào thẳng thư mục `/www/wwwroot/vvc.ai.vn`.
+- Repo đang để private: GitHub sẽ hỏi `Username: Vivancang592` và `Password` → nhập **Personal Access Token** (quyền *Contents: Read-only*), không phải mật khẩu tài khoản.
+- Script tự làm: `composer install --no-dev` → tạo `.env` + `APP_KEY` → **dừng lại chờ** bạn điền `APP_URL`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` trong `.env` → `migrate --force` → `storage:link` + `filament:assets` → cache cấu hình/route/view → cấp quyền `storage/`, `bootstrap/cache/` → hỏi tạo tài khoản quản trị.
+- Sau khi xong: trỏ **Document root** của site vào `/www/wwwroot/vvc.ai.vn/public`, bật HTTPS, thêm cron mỗi phút:
+  ```bash
+  * * * * * cd /www/wwwroot/vvc.ai.vn && php artisan schedule:run >> /dev/null 2>&1
+  ```
 
 ### Cập nhật mã nguồn từ git
 
 ```bash
+cd /www/wwwroot/vvc.ai.vn
 bash update.sh          # nhánh main (mặc định)
 ```
 
 Script kiểm tra thay đổi cục bộ → `git pull --ff-only` → cài lại composer → `migrate --force` → làm mới tài nguyên quản trị và cache. Dừng an toàn nếu đang có thay đổi chưa commit.
 
-Xem hướng dẫn từng bước tại [TRIEN-KHAI.md](TRIEN-KHAI.md) (aaPanel/VPS, HTTPS, `.env` production, đặc tả web view cho ứng dụng). Ở môi trường mới nhớ chạy `php artisan filament:assets` và `php artisan storage:link`.
+Xem hướng dẫn từng bước tại [TRIEN-KHAI.md](TRIEN-KHAI.md) (aaPanel/VPS, HTTPS, `.env` production, đặc tả web view cho ứng dụng).
 
 ## Cấu trúc thư mục chính
 
