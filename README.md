@@ -10,7 +10,7 @@ Website giới thiệu, phát hành và cập nhật ứng dụng **Trợ Lý Vv
 - **Blog** (`/blog`) và **Tài liệu / Hướng dẫn** (`/docs`): chuyên mục, phân trang, bài liên quan.
 - **Ưu đãi** (`/uu-dai`): sản phẩm gợi ý cho cửa hàng, lọc theo loại (sỉ/bán lẻ), nhóm, khoảng giá, tỉnh/thành; có công bố liên kết tiếp thị.
 - **Bản nhúng cho ứng dụng** (`/app/uu-dai`) và liên kết chuyển hướng `/go/{slug}` (noindex).
-- **Liên hệ**, **Chính sách riêng tư** (`/chinh-sach`), **Điều khoản sử dụng** (`/dieu-khoan`).
+- **Chính sách riêng tư** (`/chinh-sach`), **Điều khoản sử dụng** (`/dieu-khoan`). Thông tin liên hệ (email/Zalo/Facebook) hiển thị ở chân trang.
 - Giao diện sáng/tối, responsive; nút **Ủng hộ tác giả** (mã QR VietQR), popup thông báo, font Be Vietnam Pro tự host.
 - SEO: canonical, Open Graph/Twitter Card, ảnh chia sẻ 1200×630, JSON-LD, `/sitemap.xml`, `/robots.txt` động.
 

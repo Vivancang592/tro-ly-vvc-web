@@ -134,7 +134,7 @@
 
                 <h2>11. Liên hệ</h2>
                 <p>
-                    Mọi câu hỏi về điều khoản, vui lòng gửi qua <a href="{{ url('/lien-he') }}">trang Liên hệ</a>@if ($contactEmail) hoặc email <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>@endif.
+                    Mọi câu hỏi về điều khoản, vui lòng gửi tới @if ($contactEmail)<a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>@else một trong các kênh liên hệ ở chân trang @endif.
                     Xem thêm <a href="{{ url('/chinh-sach') }}">Chính sách riêng tư</a>.
                 </p>
             </div>

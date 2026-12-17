@@ -31,7 +31,6 @@ Route::get('/go/{product:slug}', [GoController::class, 'show'])
 
 Route::view('/chinh-sach', 'pages.policy')->name('policy');
 Route::view('/dieu-khoan', 'pages.terms')->name('terms');
-Route::view('/lien-he', 'pages.contact')->name('contact');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [RobotsController::class, 'index'])->name('robots');

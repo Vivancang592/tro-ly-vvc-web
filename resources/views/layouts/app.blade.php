@@ -180,7 +180,6 @@
                             @if ($contactFacebook)
                                 <li><a href="{{ $contactFacebook }}" target="_blank" rel="noopener">Facebook</a></li>
                             @endif
-                            <li><a href="{{ url('/lien-he') }}">Liên hệ</a></li>
                             <li><a href="{{ url('/chinh-sach') }}">Chính sách riêng tư</a></li>
                             <li><a href="{{ url('/dieu-khoan') }}">Điều khoản sử dụng</a></li>
                         </ul>

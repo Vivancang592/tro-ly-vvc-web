@@ -19,7 +19,6 @@ class SitemapController extends Controller
             ['loc' => url('/uu-dai'), 'changefreq' => 'daily', 'priority' => '0.8'],
             ['loc' => url('/blog'), 'changefreq' => 'weekly', 'priority' => '0.7'],
             ['loc' => url('/docs'), 'changefreq' => 'weekly', 'priority' => '0.7'],
-            ['loc' => url('/lien-he'), 'changefreq' => 'yearly', 'priority' => '0.3'],
             ['loc' => url('/chinh-sach'), 'changefreq' => 'yearly', 'priority' => '0.3'],
             ['loc' => url('/dieu-khoan'), 'changefreq' => 'yearly', 'priority' => '0.3'],
         ]);

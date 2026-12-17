@@ -23,7 +23,7 @@
                     không có chức năng đăng ký tài khoản hay bình luận của người dùng.
                 </p>
                 <p>
-                    Mọi câu hỏi về chính sách này, bạn có thể gửi qua <a href="{{ url('/lien-he') }}">trang Liên hệ</a>@if ($contactEmail) hoặc email <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>@endif.
+                    Mọi câu hỏi về chính sách này, bạn có thể gửi tới @if ($contactEmail)<a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>@else một trong các kênh liên hệ ở chân trang @endif.
                 </p>
 
                 <h2>2. Dữ liệu website ghi nhận</h2>
@@ -84,7 +84,7 @@
                 <h2>9. Quyền của bạn</h2>
                 <p>
                     Bạn có thể yêu cầu được biết, giải thích hoặc xóa dữ liệu liên quan tới mình bằng cách
-                    liên hệ qua <a href="{{ url('/lien-he') }}">trang Liên hệ</a>. Vì dữ liệu được ẩn danh hóa
+                    liên hệ qua @if ($contactEmail)<a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>@else một trong các kênh liên hệ ở chân trang @endif. Vì dữ liệu được ẩn danh hóa
                     bằng mã băm, chúng tôi có thể cần thêm thông tin để xác định đúng lượt ghi nhận (ví dụ
                     thời điểm tải).
                 </p>
@@ -103,7 +103,7 @@
 
                 <h2>12. Liên hệ</h2>
                 <p>
-                    Mọi thắc mắc về dữ liệu cá nhân, vui lòng gửi tới <a href="{{ url('/lien-he') }}">trang Liên hệ</a>@if ($contactEmail) hoặc email <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>@endif.
+                    Mọi thắc mắc về dữ liệu cá nhân, vui lòng gửi tới @if ($contactEmail)<a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>@else một trong các kênh liên hệ ở chân trang @endif.
                     Xem thêm <a href="{{ url('/dieu-khoan') }}">Điều khoản sử dụng</a>.
                 </p>
             </div>
