@@ -1,0 +1,409 @@
+/* ==========================================================================
+   Trợ Lý Vvc — giao diện quản trị
+   CSS thuần, không dùng Tailwind/Vite.
+   ========================================================================== */
+
+/* Bảng màu: xanh dương pha trắng làm nền, vàng hổ phách làm điểm nhấn. */
+.fi-body {
+    --vvc-ink: #1e293b;
+    --vvc-ink-soft: #475569;
+    --vvc-blue-900: #1e3a8a;
+    --vvc-blue-800: #1e40af;
+    --vvc-blue-700: #1d4ed8;
+    --vvc-blue-600: #2563eb;
+    --vvc-blue-500: #3b82f6;
+    --vvc-blue-300: #93c5fd;
+    --vvc-blue-200: #bfdbfe;
+    --vvc-blue-100: #dbeafe;
+    --vvc-blue-50: #eff6ff;
+    --vvc-gold-600: #d97706;
+    --vvc-gold-500: #f59e0b;
+    --vvc-gold-400: #fbbf24;
+    --vvc-gold-100: #fef3c7;
+}
+
+/* --------------------------------------------------------------------------
+   1. Menu bên: bỏ mũi tên đóng/mở của từng nhóm, nhóm luôn mở.
+   -------------------------------------------------------------------------- */
+.fi-sidebar-group-collapse-btn {
+    display: none !important;
+}
+
+.fi-sidebar-group.fi-collapsible > .fi-sidebar-group-btn {
+    cursor: default;
+}
+
+.fi-sidebar-group.fi-collapsed .fi-sidebar-group-items {
+    display: block !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Menu bên chỉ mở bên dưới thanh trên cùng, không trùm lên thanh trên cùng.
+   -------------------------------------------------------------------------- */
+.fi-body-has-topbar .fi-sidebar {
+    top: var(--topbar-height);
+    height: calc(100dvh - var(--topbar-height));
+    /* Phải cao hơn lớp nền mờ (.fi-sidebar-close-overlay = 30) để menu không bị phủ,
+       nhưng vẫn thấp hơn lớp nền hộp thoại (.fi-modal-close-overlay = 40). */
+    z-index: 35;
+    border-top: 1px solid rgb(37 99 235 / 0.1);
+}
+
+/* Thanh trên cùng luôn nằm trên menu bên và trên lớp nền mờ của menu. */
+.fi-topbar-ctn {
+    z-index: 35;
+}
+
+/* Lớp nền mờ chỉ phủ phần nội dung, không phủ lên thanh trên cùng. */
+.fi-sidebar-close-overlay {
+    top: var(--topbar-height);
+}
+
+/* Tên website luôn hiện trên thanh trên cùng, kể cả màn hình hẹp. */
+.fi-topbar-start {
+    display: flex !important;
+    min-width: 0;
+}
+
+.fi-topbar-start .fi-logo {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Màn hình hẹp: menu bên là ngăn kéo, chỉ dùng nút đóng/mở của thanh trên cùng.
+   Ẩn nút đóng/mở kiểu máy tính trong .fi-topbar-start để không hiện 2 biểu tượng. */
+@media (max-width: 63.999rem) {
+    .fi-topbar-collapse-sidebar-btn-ctn {
+        display: none !important;
+    }
+
+    .fi-topbar-start .fi-logo {
+        margin-inline-start: 0;
+    }
+}
+
+/* Tên website đã nằm trên thanh trên cùng nên bỏ phần đầu menu bên cho gọn. */
+.fi-body-has-topbar .fi-sidebar-header-ctn {
+    display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Menu bên: nền xanh pha trắng, chữ và biểu tượng cùng tông, hài hòa.
+   -------------------------------------------------------------------------- */
+.fi-sidebar {
+    background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 45%, #e3eeff 100%);
+    border-inline-end: 1px solid rgb(37 99 235 / 0.1);
+}
+
+/* Nhãn nhóm: chữ nhỏ, in hoa, xám xanh dịu. */
+.fi-sidebar .fi-sidebar-group-label {
+    color: rgb(71 85 105 / 0.85);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+/* Biểu tượng mặc định: xanh vừa, không chói. */
+.fi-sidebar .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar .fi-sidebar-group-btn .fi-icon,
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn .fi-icon {
+    color: rgb(59 130 246 / 0.75);
+}
+
+/* Nhãn mục điều hướng: xám xanh đậm, dễ đọc. */
+.fi-sidebar .fi-sidebar-item-label {
+    color: var(--vvc-ink-soft);
+}
+
+/* Rê chuột: chỉ đổi màu chữ và biểu tượng, không tô nền. */
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible,
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn:hover,
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn:focus-visible {
+    background: transparent;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover > .fi-icon,
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover > .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible > .fi-icon,
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible > .fi-sidebar-item-label {
+    color: var(--vvc-blue-700);
+}
+
+/* Mục đang mở: chữ và biểu tượng chuyển vàng, không nền không viền. */
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: transparent;
+    box-shadow: none;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: var(--vvc-gold-600);
+    font-weight: 600;
+}
+
+/* Đường kẻ nhỏ nối các mục con. */
+.fi-sidebar .fi-sidebar-item-grouped-border-part,
+.fi-sidebar .fi-sidebar-item-grouped-border-part-not-first,
+.fi-sidebar .fi-sidebar-item-grouped-border-part-not-last {
+    background: rgb(59 130 246 / 0.22);
+}
+
+/* Chân menu bên. */
+.fi-sidebar .fi-sidebar-footer {
+    border-top-color: rgb(37 99 235 / 0.12);
+}
+
+.fi-sidebar .fi-user-menu-trigger {
+    color: var(--vvc-ink-soft);
+}
+
+.fi-sidebar .fi-user-menu-trigger:hover,
+.fi-sidebar .fi-user-menu-trigger:focus-visible {
+    background: rgb(37 99 235 / 0.07);
+}
+
+/* Nút thu gọn / mở rộng thanh bên. */
+.fi-sidebar .fi-sidebar-open-collapse-sidebar-btn,
+.fi-sidebar .fi-sidebar-close-collapse-sidebar-btn {
+    color: var(--vvc-blue-700);
+}
+
+/* --------------------------------------------------------------------------
+   4. Thanh cuộn trong menu bên: mảnh, cùng tông, chỉ hiện khi rê chuột.
+   -------------------------------------------------------------------------- */
+.fi-sidebar .fi-sidebar-nav {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.fi-sidebar .fi-sidebar-nav:hover {
+    scrollbar-color: rgb(59 130 246 / 0.3) transparent;
+}
+
+.fi-sidebar .fi-sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.fi-sidebar .fi-sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.fi-sidebar .fi-sidebar-nav::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 9999px;
+}
+
+.fi-sidebar .fi-sidebar-nav:hover::-webkit-scrollbar-thumb {
+    background: rgb(59 130 246 / 0.3);
+}
+
+.fi-sidebar .fi-sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgb(59 130 246 / 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   5. Thanh trên cùng: cùng tông xanh pha trắng với menu bên.
+   -------------------------------------------------------------------------- */
+.fi-topbar {
+    background: linear-gradient(90deg, #f8fbff 0%, #eef5ff 55%, #e3eeff 100%);
+    box-shadow: none;
+    --tw-ring-color: transparent;
+    border-bottom: 1px solid rgb(37 99 235 / 0.1);
+}
+
+.fi-topbar .fi-logo,
+.fi-topbar .fi-topbar-item-label,
+.fi-topbar .fi-icon-btn,
+.fi-topbar .fi-user-menu-trigger {
+    color: var(--vvc-ink);
+}
+
+.fi-topbar .fi-icon-btn > .fi-icon,
+.fi-topbar .fi-topbar-item-btn > .fi-icon {
+    color: rgb(59 130 246 / 0.8);
+}
+
+.fi-topbar .fi-icon-btn:hover,
+.fi-topbar .fi-icon-btn:focus-visible,
+.fi-topbar .fi-topbar-item-btn:hover,
+.fi-topbar .fi-topbar-item-btn:focus-visible,
+.fi-topbar .fi-user-menu-trigger:hover,
+.fi-topbar .fi-user-menu-trigger:focus-visible {
+    background: rgb(37 99 235 / 0.08);
+}
+
+.fi-topbar .fi-icon-btn:hover > .fi-icon,
+.fi-topbar .fi-topbar-item-btn:hover > .fi-icon {
+    color: var(--vvc-blue-700);
+}
+
+/* --------------------------------------------------------------------------
+   6. Ô nhập: bố trí linh hoạt theo bề rộng thực tế, không ép cứng hai cột.
+   -------------------------------------------------------------------------- */
+.fi-page-content .fi-sc-section {
+    width: 100%;
+}
+
+/* Lưới tự co giãn: ô hẹp xếp cạnh nhau, ô rộng tự xuống dòng. */
+.fi-page-content .fi-sc-section .fi-section-content.fi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    align-items: start;
+}
+
+/* Ô nhập dài (mô tả, nội dung, liên kết, ảnh) chiếm trọn chiều ngang. */
+.fi-page-content .fi-sc-section .fi-grid-col:has(> .fi-fo-field-wrp-full-width) {
+    grid-column: 1 / -1;
+}
+
+/* Ô nhập chữ ngắn không bị kéo giãn quá mức. */
+.fi-page-content .fi-sc-section .fi-fo-field-wrp {
+    min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. Gợi ý ô nhập chỉ hiện khi rê chuột vào biểu tượng dấu hỏi.
+   -------------------------------------------------------------------------- */
+.fi-fo-field-wrp-hint-icon {
+    cursor: help;
+}
+
+/* --------------------------------------------------------------------------
+   8. Nút bấm: chữ ngắn gọn, không kéo dài.
+   -------------------------------------------------------------------------- */
+.fi-ac-btn-ctn .fi-btn,
+.fi-page-header-actions .fi-btn,
+.fi-header-actions .fi-btn {
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   9. Thẻ hồ sơ cá nhân.
+   -------------------------------------------------------------------------- */
+.vvc-profile-card {
+    border-radius: 1rem;
+    box-shadow: 0 18px 40px -24px rgb(15 23 42 / 0.45);
+    overflow: hidden;
+}
+
+.vvc-profile-card .fi-sc-section-header {
+    padding-bottom: 0.75rem;
+}
+
+.vvc-profile-form .fi-sc-form {
+    gap: 1.25rem;
+}
+
+/* Tiêu đề trang hồ sơ căn giữa. */
+.fi-page:has(.vvc-profile-card) .fi-header {
+    justify-content: center;
+}
+
+.fi-page:has(.vvc-profile-card) .fi-header-heading {
+    text-align: center;
+}
+
+/* Nhãn nằm ngay trên ô nhập, không đặt bên trái. */
+.vvc-profile-form .fi-fo-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.375rem;
+}
+
+.vvc-profile-form .fi-fo-field-label-col {
+    align-self: flex-start;
+    padding: 0;
+}
+
+.vvc-profile-form .fi-fo-field-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: rgb(71 85 105);
+}
+
+.vvc-profile-form .fi-fo-field-label-required-mark {
+    color: rgb(220 38 38);
+}
+
+/* Ô nhập lõm vào: nền xám, không viền, bóng đổ hướng vào trong. */
+.vvc-profile-form .fi-input-wrp {
+    background: rgb(241 245 249);
+    border: 1px solid transparent;
+    box-shadow: inset 0 1px 2px rgb(15 23 42 / 0.09);
+    --tw-ring-color: transparent;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vvc-profile-form .fi-input-wrp:hover {
+    background: rgb(236 240 246);
+}
+
+.vvc-profile-form .fi-input-wrp:focus-within {
+    background: rgb(241 245 249);
+    box-shadow: inset 0 1px 2px rgb(15 23 42 / 0.09), 0 0 0 2px rgb(37 99 235 / 0.35);
+}
+
+.vvc-profile-form .fi-input {
+    background: transparent;
+    color: rgb(15 23 42);
+}
+
+.vvc-profile-form .fi-input::placeholder {
+    color: rgb(148 163 184);
+}
+
+/* Nút hiện mật khẩu hoà vào nền ô. */
+.vvc-profile-form .fi-input-wrp .fi-icon-btn {
+    color: rgb(100 116 139);
+}
+
+/* Chế độ tối. */
+.dark .vvc-profile-form .fi-fo-field-label {
+    color: rgb(203 213 225);
+}
+
+.dark .vvc-profile-form .fi-input-wrp {
+    background: rgb(30 41 59 / 0.75);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+.dark .vvc-profile-form .fi-input-wrp:hover {
+    background: rgb(30 41 59);
+}
+
+.dark .vvc-profile-form .fi-input-wrp:focus-within {
+    background: rgb(30 41 59 / 0.75);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35), 0 0 0 2px rgb(59 130 246 / 0.45);
+}
+
+.dark .vvc-profile-form .fi-input {
+    color: rgb(241 245 249);
+}
+
+/* --------------------------------------------------------------------------
+   10. Bảng điều khiển: tiêu đề căn giữa, lời chào nằm ngay dưới tiêu đề.
+   -------------------------------------------------------------------------- */
+.vvc-dashboard .fi-header {
+    justify-content: center;
+    text-align: center;
+}
+
+.vvc-dashboard .fi-header-heading {
+    text-align: center;
+}
+
+/* Lời chào "Xin chào ..." ngay dưới tiêu đề, cỡ chữ dịu hơn. */
+.vvc-dashboard .fi-header-subheading {
+    margin-top: 0.375rem;
+    color: var(--vvc-ink-soft);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+.dark .vvc-dashboard .fi-header-subheading {
+    color: rgb(148 163 184);
+}
