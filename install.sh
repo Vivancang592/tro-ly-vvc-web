@@ -29,33 +29,42 @@ for bin in php composer git; do
   command -v "$bin" >/dev/null 2>&1 || fail "Thiếu lệnh '$bin'. Hãy cài đặt trước khi chạy script."
 done
 
-php -r 'exit(version_compare(PHP_VERSION, "8.2.0", ">=") ? 0 : 1);' \
-  || fail "Cần PHP 8.2 trở lên (đang có: $(php -v | head -n 1))."
+# Gọi PHP/PHP-unit ở chế độ im lặng để không in cảnh báo khởi động (vd. extension bị nạp trùng).
+php_quiet() { php -d display_errors=0 -d display_startup_errors=0 -d error_reporting=0 "$@" 2>/dev/null; }
+
+PHP_VERSION_CLI="$(php_quiet -r 'echo PHP_VERSION;' || true)"
+php_quiet -r 'exit(version_compare(PHP_VERSION, "8.2.0", ">=") ? 0 : 1);' \
+  || fail "Cần PHP 8.2 trở lên (đang có: ${PHP_VERSION_CLI:-không đọc được} tại $(command -v php))."
 
 # Kiểm tra extension PHP cho bản CLI đang dùng (khác với bản PHP của website trên aaPanel).
 REQUIRED_EXTS="ctype curl dom fileinfo filter hash mbstring openssl pcre pdo pdo_mysql session tokenizer xml intl zip gd bcmath"
 MISSING_EXTS=""
 for ext in $REQUIRED_EXTS; do
-  php -r "exit(extension_loaded('$ext') ? 0 : 1);" || MISSING_EXTS="$MISSING_EXTS $ext"
+  php_quiet -r "exit(extension_loaded('$ext') ? 0 : 1);" || MISSING_EXTS="$MISSING_EXTS $ext"
 done
 
 if [ -n "$MISSING_EXTS" ]; then
-  CLI_INI="$(php --ini | grep -i 'Loaded Configuration' | sed 's/.*: *//' || true)"
-  fail "PHP CLI ($(command -v php), phiên bản $(php -r 'echo PHP_VERSION;')) đang thiếu extension:$MISSING_EXTS
+  CLI_INI="$(php --ini 2>/dev/null | grep -i 'Loaded Configuration' | sed 's/.*: *//' || true)"
+  fail "PHP CLI ($(command -v php), phiên bản ${PHP_VERSION_CLI:-?}) đang thiếu extension:$MISSING_EXTS
 Cách sửa: vào aaPanel → App Store → PHP → Settings → Install extensions và bật các extension trên
 (hoặc sửa file ini CLI: ${CLI_INI:-php --ini}).
 Sau đó chạy lại: bash install.sh"
 fi
 
 # Laravel 12 cần Composer >= 2.2 (composer-runtime-api ^2.2).
-COMPOSER_VERSION="$(composer --version --no-ansi 2>/dev/null | grep -i 'Composer version' | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
+COMPOSER_VERSION="$(php_quiet "$(command -v composer)" --version --no-ansi 2>/dev/null | grep -i 'Composer version' | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
+if [ -z "$COMPOSER_VERSION" ]; then
+  COMPOSER_VERSION="$(composer --version --no-ansi 2>/dev/null | grep -i 'Composer version' | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
+fi
 if [ -z "$COMPOSER_VERSION" ] || [ "$(printf '%s\n%s\n' '2.2.0' "$COMPOSER_VERSION" | sort -V | head -n 1)" != "2.2.0" ]; then
-  fail "Composer trên máy quá cũ (đang có: ${COMPOSER_VERSION:-không đọc được phiên bản}); cần từ 2.2 trở lên.
+  fail "Composer trên máy quá cũ (đang có: ${COMPOSER_VERSION:-không đọc được phiên bản} tại $(command -v composer)); cần từ 2.2 trở lên.
 Cách sửa:
   composer self-update
 hoặc tải bản mới tại https://getcomposer.org/download/
 Sau đó chạy lại: bash install.sh"
 fi
+
+echo "PHP CLI: $(command -v php) (${PHP_VERSION_CLI}) | Composer: ${COMPOSER_VERSION} | môi trường đạt."
 
 if [ "$IN_PLACE" = "1" ]; then
   say "1/7 Dùng mã nguồn đã có sẵn tại $APP_DIR"
