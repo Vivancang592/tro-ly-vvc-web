@@ -49,6 +49,22 @@ php artisan serve
 
 ## Triển khai
 
+### Cài mới nhanh (VPS Linux / aaPanel)
+
+```bash
+bash install.sh /www/wwwroot/trolyvvc
+```
+
+Script tự động: clone mã nguồn từ GitHub → `composer install --no-dev` → tạo `.env` và `APP_KEY` (dừng lại chờ điền `DB_*`, `APP_URL`) → `migrate --force` → `storage:link` + `filament:assets` → cache cấu hình/route/view → cấp quyền `storage/`, `bootstrap/cache/` → gợi ý tạo tài khoản quản trị.
+
+### Cập nhật mã nguồn từ git
+
+```bash
+bash update.sh          # nhánh main (mặc định)
+```
+
+Script kiểm tra thay đổi cục bộ → `git pull --ff-only` → cài lại composer → `migrate --force` → làm mới tài nguyên quản trị và cache. Dừng an toàn nếu đang có thay đổi chưa commit.
+
 Xem hướng dẫn từng bước tại [TRIEN-KHAI.md](TRIEN-KHAI.md) (aaPanel/VPS, HTTPS, `.env` production, đặc tả web view cho ứng dụng). Ở môi trường mới nhớ chạy `php artisan filament:assets` và `php artisan storage:link`.
 
 ## Cấu trúc thư mục chính

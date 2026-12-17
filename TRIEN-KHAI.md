@@ -4,6 +4,15 @@ Tài liệu này viết cho người làm theo từng bước. Toàn bộ lệnh
 
 > **Tên miền:** chưa có tên miền chính thức. Mọi chỗ ghi `https://<tên miền>` trong tài liệu này là chỗ bạn cần điền tên miền thật (ví dụ `https://trolyvvc.vn`). Sau khi có tên miền, cập nhật `APP_URL` trong `.env` và chạy lại bước 7.
 
+## Cài nhanh bằng script
+
+Dự án có sẵn hai script chạy trong terminal, thực hiện đúng các bước bên dưới:
+
+- **Cài mới:** `bash install.sh /www/wwwroot/trolyvvc` — clone từ GitHub, cài composer, tạo `.env` + APP_KEY (dừng lại để bạn điền thông tin database/tên miền), migrate, tạo `storage:link` + `filament:assets`, cache và cấp quyền thư mục.
+- **Cập nhật mã nguồn:** `bash update.sh` (nhánh `main`) — `git pull --ff-only`, cài lại composer, migrate, làm mới `filament:assets` và cache. Script sẽ dừng nếu đang có thay đổi chưa commit.
+
+Sau khi chạy script vẫn cần làm thủ công: trỏ Document root vào `public/`, bật HTTPS, thêm cron `php artisan schedule:run` mỗi phút.
+
 ---
 
 ## A. Triển khai
