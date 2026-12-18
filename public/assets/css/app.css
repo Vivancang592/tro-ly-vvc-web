@@ -679,11 +679,12 @@ body.embed [data-modal-panel] .btn{min-height:38px;font-size:.86rem}
 .dl-hero-link svg{width:17px;height:17px}
 
 .dl-grid{display:grid;grid-template-columns:1fr;gap:clamp(16px,2vw,22px);align-items:stretch}
+.dl-grid:has(.dl-notes[open]){align-items:start}
 @media (min-width:960px){
   .dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .dl-card{
-  display:flex;flex-direction:column;gap:15px;min-width:0;height:100%;
+  display:flex;flex-direction:column;gap:15px;min-width:0;
   padding:clamp(20px,2.4vw,28px);
   background:var(--surface);border:1px solid var(--border);border-radius:18px;
   box-shadow:var(--shadow-sm);
