@@ -5,7 +5,6 @@
 
 @php
     $allDocs = $docsBySection->reduce(fn ($carry, $items) => $carry->merge($items), collect());
-    $totalDocs = $allDocs->count();
     $position = $allDocs->search(fn ($item) => $item->is($doc));
     $position = $position === false ? null : $position + 1;
 @endphp
@@ -21,17 +20,11 @@
                 </ol>
             </nav>
 
-            <div data-doc-layout class="docs-layout">
-                <aside class="sidebar docs-sidebar">
+            <div class="docs-layout">
+                <aside class="docs-sidebar">
                     <details data-doc-toc open>
-                        <summary>Mục lục tài liệu</summary>
+                        <summary>Mục lục</summary>
                         <nav aria-label="Mục lục tài liệu">
-                            <a class="docs-toc-home" href="{{ route('docs.index') }}">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M19 12H5M11 6l-6 6 6 6"/>
-                                </svg>
-                                Tất cả hướng dẫn
-                            </a>
                             @foreach ($docsBySection as $section => $docs)
                                 <div data-doc-group class="docs-toc-group">
                                     <p data-doc-group-title>{{ $section }}</p>
@@ -53,16 +46,12 @@
 
                 <article class="docs-article">
                     <header class="docs-article-head">
-                        <div class="docs-article-meta">
-                            <span class="docs-pill">{{ $doc->section }}</span>
-                            @if ($position)
-                                <span>Bài {{ $position }} / {{ $totalDocs }}</span>
-                            @endif
-                            @if ($doc->updated_at)
-                                <span>Cập nhật {{ $doc->updated_at->format('d/m/Y') }}</span>
-                            @endif
-                        </div>
                         <h1>{{ $doc->title }}</h1>
+                        <p class="docs-article-meta">
+                            {{ $doc->section }}
+                            @if ($position) · Bài {{ $position }}/{{ $allDocs->count() }} @endif
+                            @if ($doc->updated_at) · Cập nhật {{ $doc->updated_at->format('d/m/Y') }} @endif
+                        </p>
                     </header>
 
                     <div class="docs-article-body">
@@ -71,35 +60,22 @@
                         </div>
                     </div>
 
-                    <nav class="docs-pager" aria-label="Điều hướng tài liệu">
-                        @if ($previousDoc)
-                            <a class="docs-pager-link prev" href="{{ route('docs.show', $previousDoc) }}">
-                                <span class="docs-pager-label">← Bài trước</span>
-                                <strong>{{ $previousDoc->title }}</strong>
-                            </a>
-                        @else
-                            <span class="docs-pager-link prev is-disabled" aria-disabled="true">
-                                <span class="docs-pager-label">← Bài trước</span>
-                                <strong>Bạn đang ở bài đầu tiên</strong>
-                            </span>
-                        @endif
-
-                        @if ($nextDoc)
-                            <a class="docs-pager-link next" href="{{ route('docs.show', $nextDoc) }}">
-                                <span class="docs-pager-label">Bài sau →</span>
-                                <strong>{{ $nextDoc->title }}</strong>
-                            </a>
-                        @else
-                            <span class="docs-pager-link next is-disabled" aria-disabled="true">
-                                <span class="docs-pager-label">Bài sau →</span>
-                                <strong>Bạn đang ở bài cuối cùng</strong>
-                            </span>
-                        @endif
-                    </nav>
-
-                    <div class="docs-back-row">
-                        <a href="{{ route('docs.index') }}">← Xem tất cả tài liệu</a>
-                    </div>
+                    @if ($previousDoc || $nextDoc)
+                        <nav class="docs-pager" aria-label="Điều hướng tài liệu">
+                            @if ($previousDoc)
+                                <a class="prev" href="{{ route('docs.show', $previousDoc) }}">
+                                    <small>← Bài trước</small>
+                                    <strong>{{ $previousDoc->title }}</strong>
+                                </a>
+                            @endif
+                            @if ($nextDoc)
+                                <a class="next" href="{{ route('docs.show', $nextDoc) }}">
+                                    <small>Bài sau →</small>
+                                    <strong>{{ $nextDoc->title }}</strong>
+                                </a>
+                            @endif
+                        </nav>
+                    @endif
                 </article>
             </div>
         </div>
