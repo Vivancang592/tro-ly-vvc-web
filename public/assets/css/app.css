@@ -765,13 +765,15 @@ body.embed [data-modal-panel] .btn{min-height:38px;font-size:.86rem}
 .dl-steps > li{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--border)}
 .dl-steps > li:first-child{padding-top:0}
 .dl-steps > li:last-child{padding-bottom:0;border-bottom:0}
+.dl-steps > li > div{min-width:0;flex:1}
 .dl-step-num{
   flex:none;display:flex;align-items:center;justify-content:center;
   width:24px;height:24px;margin-top:1px;border-radius:50%;
   background:color-mix(in srgb,var(--primary) 10%,var(--surface));
   color:var(--primary-600);font-size:.74rem;font-weight:700;
 }
-.dl-steps strong{display:block;margin-bottom:1px;font-size:.88rem;line-height:1.45;color:var(--text)}
+.dl-steps > li > div > strong{display:block;margin-bottom:1px;font-size:.88rem;line-height:1.45;color:var(--text)}
+.dl-steps p strong{display:inline;font-weight:600}
 .dl-steps p{font-size:.83rem;line-height:1.55;color:var(--muted)}
 .dl-steps code{padding:1px 5px;border-radius:5px;background:var(--surface-2);border:1px solid var(--border);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78em;color:var(--primary-600);overflow-wrap:anywhere}
 .dl-muted{margin-top:10px;font-size:.8rem;line-height:1.55;color:var(--muted)}
