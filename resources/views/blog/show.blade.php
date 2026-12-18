@@ -29,9 +29,9 @@
 @endpush
 
 @section('content')
-    <section class="section">
+    <section class="section docs-article-section">
         <div class="container">
-            <div data-article>
+            <article class="docs-article blog-article" data-article>
                 <nav aria-label="Đường dẫn">
                     <ol class="breadcrumb">
                         <li><a href="{{ url('/') }}">Trang chủ</a></li>
@@ -40,23 +40,27 @@
                     </ol>
                 </nav>
 
-                <h1>{{ $post->title }}</h1>
-
-                <p data-article-meta>
-                    @if ($post->category)
-                        <span class="badge">{{ $post->category->name }}</span>
-                    @endif
-                    <span>{{ $post->published_at?->format('d/m/Y') }}</span>
-                    <span>·</span>
-                    <span>{{ $post->reading_minutes }} phút đọc</span>
-                </p>
+                <header class="docs-article-head">
+                    <h1>{{ $post->title }}</h1>
+                    <p class="docs-article-meta">
+                        @if ($post->category)
+                            <strong>{{ $post->category->name }}</strong>
+                            <span>·</span>
+                        @endif
+                        <span>{{ $post->published_at?->format('d/m/Y') }}</span>
+                        <span>·</span>
+                        <span>{{ $post->reading_minutes }} phút đọc</span>
+                    </p>
+                </header>
 
                 @if ($coverUrl)
                     <img data-article-cover src="{{ $coverUrl }}" alt="{{ $post->title }}">
                 @endif
 
-                <div class="prose">
-                    {!! $post->content !!}
+                <div class="docs-article-body">
+                    <div class="prose">
+                        {!! $post->content !!}
+                    </div>
                 </div>
 
                 @if ($hasAffiliate)
@@ -64,39 +68,42 @@
                         <strong>Lưu ý:</strong> Bài viết có thể chứa liên kết tiếp thị. Nếu bạn mua qua các liên kết đó, chúng tôi có thể nhận một khoản hoa hồng nhỏ mà bạn không phải trả thêm.
                     </div>
                 @endif
-            </div>
+            </article>
         </div>
     </section>
 
     @if ($relatedPosts->isNotEmpty())
-        <section class="section">
+        <section class="section blog-related">
             <div class="container">
                 <div class="section-head reveal">
                     <h2>Bài liên quan</h2>
                 </div>
 
-                <div class="grid grid-3">
+                <div class="blog-list blog-list-compact">
                     @foreach ($relatedPosts as $related)
-                        <a class="post-card reveal" style="--d:{{ $loop->index * 80 }}ms" href="{{ route('blog.show', $related) }}">
-                            <span data-thumb>
+                        <a class="blog-row reveal" style="--d:{{ $loop->index * 70 }}ms" href="{{ route('blog.show', $related) }}">
+                            <span class="blog-row-thumb">
                                 @if ($related->cover_path)
                                     <img src="{{ asset('storage/'.$related->cover_path) }}" alt="{{ $related->title }}" loading="lazy">
                                 @else
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <rect x="3" y="4" width="18" height="16" rx="3"></rect>
                                         <path d="M7 9h10M7 13h7"></path>
                                     </svg>
                                 @endif
                             </span>
-                            <span data-body>
-                                <h3>{{ $related->title }}</h3>
-                                <span data-meta>
-                                    <span>{{ $related->published_at?->format('d/m/Y') }} · {{ $related->reading_minutes }} phút đọc</span>
+                            <span class="blog-row-main">
+                                <strong class="blog-row-title">{{ $related->title }}</strong>
+                                <span class="blog-row-meta">
                                     @if ($related->category)
-                                        <span class="badge">{{ $related->category->name }}</span>
+                                        <span class="blog-row-cat">{{ $related->category->name }}</span>
                                     @endif
+                                    <span>{{ $related->published_at?->format('d/m/Y') }} · {{ $related->reading_minutes }} phút đọc</span>
                                 </span>
                             </span>
+                            <svg class="blog-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"/>
+                            </svg>
                         </a>
                     @endforeach
                 </div>

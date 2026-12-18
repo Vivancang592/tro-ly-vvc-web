@@ -4,7 +4,7 @@
 @section('description', 'Kiến thức, mẹo hay và hướng dẫn thực tế về AI, công nghệ và vận hành cửa hàng.')
 
 @section('content')
-    <section class="section">
+    <section class="section docs-page blog-page">
         <div class="container">
             <div class="section-head reveal">
                 <h1>Blog</h1>
@@ -25,47 +25,45 @@
             @endif
 
             @if ($posts->isNotEmpty())
-                <div class="grid grid-3">
+                <div class="blog-list">
                     @foreach ($posts as $post)
-                        <a class="post-card reveal" style="--d:{{ ($loop->index % 3) * 80 }}ms" href="{{ route('blog.show', $post) }}">
-                            <span data-thumb>
+                        <a class="blog-row reveal" style="--d:{{ ($loop->index % 3) * 70 }}ms" href="{{ route('blog.show', $post) }}">
+                            <span class="blog-row-thumb">
                                 @if ($post->cover_path)
                                     <img src="{{ asset('storage/'.$post->cover_path) }}" alt="{{ $post->title }}" loading="lazy">
                                 @else
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <rect x="3" y="4" width="18" height="16" rx="3"></rect>
                                         <path d="M7 9h10M7 13h7"></path>
                                     </svg>
                                 @endif
                             </span>
-                            <span data-body>
-                                <h3>{{ $post->title }}</h3>
+                            <span class="blog-row-main">
+                                <strong class="blog-row-title">{{ $post->title }}</strong>
                                 @if ($post->excerpt)
-                                    <p>{{ $post->excerpt }}</p>
+                                    <span class="blog-row-desc">{{ $post->excerpt }}</span>
                                 @endif
-                                <span data-meta>
-                                    <span>{{ $post->published_at?->format('d/m/Y') }} · {{ $post->reading_minutes }} phút đọc</span>
+                                <span class="blog-row-meta">
                                     @if ($post->category)
-                                        <span class="badge">{{ $post->category->name }}</span>
+                                        <span class="blog-row-cat">{{ $post->category->name }}</span>
                                     @endif
+                                    <span>{{ $post->published_at?->format('d/m/Y') }} · {{ $post->reading_minutes }} phút đọc</span>
                                 </span>
                             </span>
+                            <svg class="blog-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"/>
+                            </svg>
                         </a>
                     @endforeach
                 </div>
 
                 @if ($posts->hasPages())
-                    <nav class="pager" aria-label="Phân trang bài viết">
+                    <nav class="docs-pager" aria-label="Phân trang bài viết">
                         @if ($posts->previousPageUrl())
-                            <a class="btn btn-ghost" href="{{ $posts->previousPageUrl() }}">← Trước</a>
-                        @else
-                            <span class="btn btn-ghost" aria-disabled="true">← Trước</span>
+                            <a class="prev" href="{{ $posts->previousPageUrl() }}">← Trang trước</a>
                         @endif
-
                         @if ($posts->nextPageUrl())
-                            <a class="btn btn-ghost" href="{{ $posts->nextPageUrl() }}">Sau →</a>
-                        @else
-                            <span class="btn btn-ghost" aria-disabled="true">Sau →</span>
+                            <a class="next" href="{{ $posts->nextPageUrl() }}">Trang sau →</a>
                         @endif
                     </nav>
                 @endif
