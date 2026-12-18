@@ -17,10 +17,13 @@ Hướng dẫn dành cho VPS mới. Thư mục dự án trong tài liệu: `/www
          try_files $uri $uri/ /index.php?$query_string;
      }
      ```
-5. **Giới hạn tải file lên (cho file cài đặt)**: **App Store → PHP 8.2 → Settings → Configuration**:
-   - `upload_max_filesize` = lớn hơn dung lượng bộ cài (ví dụ `256M`)
-   - `post_max_size` = lớn hơn `upload_max_filesize` (ví dụ `300M`)
-   - Nếu dùng Nginx, thêm `client_max_body_size 300M;` vào block `server` rồi reload Nginx.
+5. **Giới hạn tải file lên (cho bộ cài và gói GPU)**: **App Store → PHP 8.x → Settings → Configuration**:
+   - `upload_max_filesize = 4G`
+   - `post_max_size = 4G`
+   - `memory_limit = 512M`, `max_execution_time = 1800`, `max_input_time = 1800` (nếu có)
+   - Nếu dùng Nginx, thêm `client_max_body_size 4G;` vào block `server` rồi reload Nginx.
+   - Sau khi sửa php.ini phải restart PHP-FPM (trong aaPanel) để nhận giới hạn mới.
+   - Repo đã có sẵn `config/livewire.php` nâng giới hạn upload tạm của Livewire lên 4 GiB (mặc định 12 MB) và `max_upload_time` 60 phút; `update.sh` chạy `php artisan config:cache` để áp dụng.
 
 ## 2. Cài đặt — chỉ 3 lệnh
 
