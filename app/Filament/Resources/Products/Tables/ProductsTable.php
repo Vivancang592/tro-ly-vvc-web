@@ -3,7 +3,9 @@
 namespace App\Filament\Resources\Products\Tables;
 
 use App\Models\Product;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
@@ -109,7 +111,12 @@ class ProductsTable
                     ->label('Đang hiển thị'),
             ])
             ->recordActions([
-                EditAction::make(),
+                ActionGroup::make([
+                    EditAction::make()->label('Sửa'),
+                    DeleteAction::make()->label('Xóa'),
+                ])
+                    ->label('Thao tác')
+                    ->tooltip('Thao tác'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

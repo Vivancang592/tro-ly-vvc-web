@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\Posts\Tables;
 
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
@@ -44,7 +46,12 @@ class PostsTable
                     ->label('Xuất bản'),
             ])
             ->recordActions([
-                EditAction::make(),
+                ActionGroup::make([
+                    EditAction::make()->label('Sửa'),
+                    DeleteAction::make()->label('Xóa'),
+                ])
+                    ->label('Thao tác')
+                    ->tooltip('Thao tác'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

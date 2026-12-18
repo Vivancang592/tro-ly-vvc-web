@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Categories\Tables;
 
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -37,9 +38,14 @@ class CategoriesTable
                 //
             ])
             ->recordActions([
-                EditAction::make(),
-                DeleteAction::make()
-                    ->modalHeading(fn ($record): string => 'Xóa chuyên mục “'.$record->name.'”?'),
+                ActionGroup::make([
+                    EditAction::make()->label('Sửa'),
+                    DeleteAction::make()
+                        ->label('Xóa')
+                        ->modalHeading(fn ($record): string => 'Xóa chuyên mục “'.$record->name.'”?'),
+                ])
+                    ->label('Thao tác')
+                    ->tooltip('Thao tác'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
