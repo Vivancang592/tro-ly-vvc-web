@@ -1,33 +1,72 @@
 # Cài đặt Trợ Lý Vvc trên Windows
 
-Trợ Lý Vvc là ứng dụng Windows miễn phí giúp cửa hàng nhỏ và vừa viết nội dung, tạo ảnh/video, tạo giọng đọc, quản lý bán hàng và thao tác web ngay trên máy của bạn. Bản đóng gói hiện tại là **0.8.9**.
+Trợ Lý Vvc là ứng dụng miễn phí cho Windows giúp cửa hàng nhỏ và vừa viết nội dung, tạo ảnh/video, tạo giọng đọc, quản lý bán hàng và hỗ trợ thao tác trên máy, trình duyệt. Phiên bản hiện tại là **1.0.0**.
 
 ## Yêu cầu
 
-- Windows 10 hoặc Windows 11 (64-bit), WebView2 Runtime (Windows 11 đã có sẵn; bộ cài tự cài bổ sung trên Windows 10 nếu thiếu).
-- Không cần Python, XAMPP, MySQL hay PHP khi dùng bản đóng gói.
-- Cần ít nhất một khóa API của nhà cung cấp model (OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, KiraAI, Qianwen, Mistral AI hoặc DeepSeek), hoặc Ollama/LM Studio chạy trên máy.
-- Kết nối Internet cho lần tải model/giọng đọc đầu tiên và khi bạn gọi model đám mây.
+- Windows 10 hoặc Windows 11 (64-bit). Windows 11 đã có sẵn WebView2; trên Windows 10 bộ cài sẽ tự cài bổ sung nếu máy còn thiếu.
+- Không cần cài Python, XAMPP, MySQL hay PHP khi dùng bản cài chính thức.
+- Cần ít nhất một khóa API của nhà cung cấp model (như OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, KiraAI, Qianwen, Mistral AI hoặc DeepSeek), hoặc một model chạy trên máy như Ollama/LM Studio.
+- Cần Internet cho lần tải model/giọng đọc đầu tiên và khi bạn dùng model đám mây.
 
-## Các bước cài đặt
+## Tải và kiểm tra tệp cài đặt
 
-1. Mở trang [Tải về](https://vvc.ai.vn/tai-ve) và tải `TroLyVvc-Setup-0.8.9.exe`.
-2. Chạy tệp cài đặt. Bộ cài dùng quyền người dùng hiện tại, không cần quyền quản trị; mặc định cài vào `%LOCALAPPDATA%\Programs\TroLyVvc`.
-3. Mở **Trợ Lý Vvc** từ Start Menu hoặc desktop. Bản cài chưa có chứng chỉ ký mã nhị phân Windows nên SmartScreen có thể hỏi ở lần đầu; hãy chắc chắn bạn tải từ `vvc.ai.vn`.
-4. Ở lần mở đầu tiên, đọc và đồng ý với Thỏa thuận cấp quyền sử dụng (EULA), Điều khoản sử dụng và Chính sách riêng tư.
-5. Mở menu **☰ → Cài đặt → Khóa API**, nhập khóa của nhà cung cấp bạn dùng rồi bấm kiểm tra kết nối.
-6. Nếu muốn trợ lý đọc và thao tác tab đang mở, cài thêm [extension trình duyệt](https://vvc.ai.vn/docs/cai-extension-trinh-duyet).
-7. Kiểm tra cập nhật trong **Cài đặt → Cập nhật**.
+1. Mở trang [Tải về](https://vvc.ai.vn/tai-ve) và tìm thẻ **Ứng dụng Windows**.
+2. Ghi lại mã **SHA-256** hiển thị trên thẻ (có nút **Sao chép**), sau đó tải tệp `TroLyVvc-Setup-1.0.0.exe`.
+3. Kiểm tra mã SHA-256 của tệp vừa tải về máy **trước khi chạy**:
+   - Mở thư mục **Downloads** (hoặc thư mục bạn lưu tệp).
+   - Bấm chuột phải vào khoảng trống trong thư mục → chọn **Open in Terminal** / **Open PowerShell window here** (hoặc giữ **Shift** rồi bấm chuột phải → **Open PowerShell window here**).
+   - Gõ lệnh sau rồi nhấn Enter:
+     ```powershell
+     Get-FileHash .\TroLyVvc-Setup-1.0.0.exe -Algorithm SHA256
+     ```
+     Nếu dùng Command Prompt, có thể dùng lệnh:
+     ```
+     certutil -hashfile TroLyVvc-Setup-1.0.0.exe SHA256
+     ```
+   - So sánh dòng **Hash** hiện ra với mã SHA-256 trên trang Tải về. Hai mã phải giống nhau hoàn toàn; có thể bỏ qua chữ hoa/chữ thường và khoảng trắng.
+   - Nếu hai mã giống nhau: tệp toàn vẹn, tiếp tục cài đặt.
+   - Nếu hai mã khác nhau: **không chạy tệp**; hãy xóa tệp vừa tải, kiểm tra kết nối mạng/proxy rồi tải lại từ `vvc.ai.vn`.
+4. Bấm đúp vào tệp `TroLyVvc-Setup-1.0.0.exe` để bắt đầu cài đặt. Bộ cài dùng quyền người dùng hiện tại, không bắt buộc quyền quản trị.
 
-## Dữ liệu và sao lưu
+## Bỏ qua cảnh báo Windows khi cài đặt
 
-- Dữ liệu làm việc (bài viết, media, cấu hình, model VieNeu, gói GPU nếu có) nằm trong `%LOCALAPPDATA%\TroLyVvc`.
-- Khóa API được mã hóa bằng Windows DPAPI trong thư mục cấu hình của app; khóa không được gửi về extension hay lên website.
-- Trước khi cập nhật, app có thể sao lưu SQLite, cấu hình và khóa đã mã hóa vào `%LOCALAPPDATA%\TroLyVvc\backups`.
-- Khi gỡ ứng dụng, bộ gỡ mặc định giữ dữ liệu người dùng; chỉ xóa dữ liệu nếu bạn chọn.
+Bộ cài hiện chưa có chứng chỉ ký số của Windows nên Windows hoặc trình duyệt có thể hiện cảnh báo. **Chỉ bỏ qua cảnh báo sau khi bạn đã kiểm tra SHA-256 và hai mã khớp nhau.**
+
+- **Nếu Microsoft Edge cảnh báo khi tải** (ví dụ “TroLyVvc-Setup-1.0.0.exe isn't commonly downloaded”):
+  1. Bấm nút **…** (ba chấm) cạnh tệp trên thanh tải xuống.
+  2. Chọn **Keep** (Giữ).
+  3. Nếu hiện thêm cảnh báo, bấm **Show more** (Xem thêm) → **Keep anyway** (Vẫn giữ).
+- **Nếu Windows hiện cửa sổ xanh “Windows protected your PC”** hoặc “Microsoft Defender SmartScreen prevented an unrecognized app from starting” khi chạy bộ cài:
+  1. Bấm **More info** (Thông tin thêm).
+  2. Kiểm tra tên ứng dụng **Tro Ly Vvc** / Trợ Lý Vvc và nhà phát hành **Vi Văn Cáng** nếu cửa sổ hiển thị.
+  3. Bấm **Run anyway** (Vẫn chạy).
+- **Nếu Windows hỏi “Do you want to allow this app to make changes to your device?”**: bấm **Yes** (Có) nếu bạn đồng ý cài đặt.
+- Không bỏ qua cảnh báo nếu tệp được tải từ trang khác `vvc.ai.vn` hoặc mã SHA-256 không khớp.
+
+## Sau khi cài đặt
+
+1. Mở **Trợ Lý Vvc** từ Start Menu hoặc biểu tượng ngoài desktop.
+2. Ở lần mở đầu tiên, đọc và đồng ý với **Thỏa thuận cấp quyền sử dụng (EULA)**, **Điều khoản sử dụng** và **Chính sách riêng tư**.
+3. Mở **☰ → Cài đặt → Khóa API**. Nếu chưa biết lấy khóa ở đâu, bấm **Xem hướng dẫn lấy khóa** để mở bài hướng dẫn nhà cung cấp model trên `vvc.ai.vn`. Nhập khóa của nhà cung cấp bạn dùng rồi bấm **Lưu**.
+4. Quay lại **Cài đặt → Chung**, bấm **Kiểm tra kết nối** để tải danh sách model.
+5. Nếu muốn trợ lý đọc và thao tác tab đang mở trên trình duyệt, cài thêm [extension trình duyệt](https://vvc.ai.vn/docs/cai-extension-trinh-duyet).
+6. Kiểm tra cập nhật trong **Cài đặt → Cập nhật**.
+
+## Cập nhật lên phiên bản mới
+
+- Mở **☰ → Cài đặt → Cập nhật**, bấm **Kiểm tra cập nhật**. Khi có bản mới, bấm **Sao lưu và mở trang tải** để sao lưu dữ liệu và mở trang tải bằng trình duyệt.
+- Tải bộ cài mới, kiểm tra SHA-256 theo hướng dẫn ở trên rồi chạy bộ cài mới. Dữ liệu người dùng được giữ nguyên khi cập nhật.
+
+## Dữ liệu, sao lưu và gỡ cài đặt
+
+- Dữ liệu làm việc (bài viết, media, cấu hình, model giọng đọc và gói GPU nếu có) được lưu trên máy trong thư mục `%LOCALAPPDATA%\TroLyVvc`.
+- Khóa API được mã hóa bằng Windows trên máy của bạn; khóa không được gửi lên website hoặc extension.
+- Trước khi cập nhật, ứng dụng có thể sao lưu dữ liệu, cấu hình và khóa đã mã hóa vào `%LOCALAPPDATA%\TroLyVvc\backups`.
+- Gỡ ứng dụng: mở **Windows Settings → Apps → Trợ Lý Vvc → Uninstall** (hoặc chạy `uninstall.exe` trong thư mục cài đặt). Bộ gỡ mặc định giữ dữ liệu người dùng; chỉ xóa dữ liệu nếu bạn chọn.
 
 ## Kiểm tra nhanh sau khi cài
 
 - Chấm tròn kết nối trong thanh bên hoặc trang chat chuyển xanh.
 - Danh sách model hiển thị tên các model khả dụng.
-- Gửi thử một tin nhắn; nếu dùng model đám mây, kiểm tra tài khoản nhà cung cấp có hạn mức.
+- Gửi thử một tin nhắn; nếu dùng model đám mây, kiểm tra tài khoản nhà cung cấp còn hạn mức.

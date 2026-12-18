@@ -68,7 +68,7 @@ class SyncUsageDocs extends Command
         ],
         [
             'slug' => 'ssh-vps-terminal-sftp',
-            'title' => 'SSH / VPS: Terminal và SFTP',
+            'title' => 'SSH / VPS: kết nối, Terminal và quản lý tệp',
             'section' => 'Sử dụng',
             'sort_order' => 6,
         ],

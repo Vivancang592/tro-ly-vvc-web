@@ -1,6 +1,6 @@
 # Quản lý bán hàng
 
-Mở **☰ → Quản lý bán hàng** trong app desktop. Dữ liệu bán hàng lưu trong SQLite cục bộ trên máy bạn, không cần server hay phần mềm kế toán bên ngoài.
+Mở **☰ → Quản lý bán hàng** trong ứng dụng. Dữ liệu bán hàng được lưu trên máy của bạn, không cần máy chủ hay phần mềm kế toán bên ngoài.
 
 ## Các phân hệ
 
@@ -23,12 +23,12 @@ Mở **☰ → Quản lý bán hàng** trong app desktop. Dữ liệu bán hàng
 
 1. Mở **Quản lý bán hàng → Cài đặt**, nhập thông tin cửa hàng và kho mặc định; có thể bật khóa PIN để bảo vệ dữ liệu bán hàng.
 2. Vào **Sản phẩm** để thêm sản phẩm, giá vốn/giá bán và tồn kho ban đầu (hoặc dùng **Kho → Nhập hàng**).
-3. Vào **Bán hàng** để tạo đơn đầu tiên; kiểm tra tồn kho tự trừ và công nợ khách hàng (nếu có).
+3. Vào **Bán hàng** để tạo đơn đầu tiên; kiểm tra tồn kho được trừ và công nợ khách hàng (nếu có).
 4. Dùng **Báo cáo** và **Thu chi** để đối soát cuối ngày.
 
 ## Sao lưu và an toàn dữ liệu
 
-- Trang **Cài đặt** của Quản lý bán hàng có nút **Sao lưu** database; nên sao lưu định kỳ và cất bản sao ở nơi khác trên máy.
-- Khi nâng cấp cấu trúc dữ liệu, app tự tạo bản sao lưu trước khi nâng cấp.
-- Khóa PIN chỉ bảo vệ thao tác trong app; hãy bảo vệ tài khoản Windows của bạn.
-- Dữ liệu không được tự động đồng bộ lên đám mây; nếu muốn sao lưu ngoài máy, hãy tự sao chép tệp sao lưu.
+- Trang **Cài đặt** của Quản lý bán hàng có nút **Sao lưu** để tạo bản sao lưu dữ liệu; nên sao lưu định kỳ và cất bản sao ở nơi khác trên máy.
+- Khi cập nhật phiên bản mới, ứng dụng tự tạo bản sao lưu trước khi nâng cấp dữ liệu.
+- Khóa PIN chỉ bảo vệ thao tác trong ứng dụng; hãy bảo vệ tài khoản Windows của bạn.
+- Dữ liệu không được tự động đồng bộ lên đám mây; nếu muốn sao lưu ra ngoài máy, hãy tự sao chép tệp sao lưu.
