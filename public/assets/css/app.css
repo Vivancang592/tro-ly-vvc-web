@@ -592,7 +592,8 @@ strong{font-weight:700;color:var(--text)}
 /* ---------- 22. Trang nhúng trong app ---------- */
 body.embed{padding:16px;background:var(--bg)}
 body.embed .section{padding:0}
-body.embed h1{font-size:1.35rem;font-weight:700}
+body.embed h1{font-size:1.35rem;font-weight:700;margin-bottom:4px}
+body.embed .embed-notice{margin:0 0 18px;max-width:78ch;color:var(--muted);font-size:.9rem;line-height:1.55}
 body.embed .grid-4{grid-template-columns:1fr}
 @media (min-width:640px){
   body.embed .grid-4{grid-template-columns:repeat(2,1fr)}

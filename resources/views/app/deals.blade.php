@@ -7,9 +7,9 @@
         <div class="container">
             <h1>Gợi ý cho cửa hàng của bạn</h1>
 
-            <div class="notice">
+            <p class="embed-notice">
                 Trang này chứa liên kết tiếp thị. Khi bạn mua qua liên kết, Trợ Lý Vvc có thể nhận hoa hồng, giá bạn trả không đổi.
-            </div>
+            </p>
 
             @if ($dealsByType->isNotEmpty())
                 <div data-filter-scope>
