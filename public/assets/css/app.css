@@ -1058,7 +1058,7 @@ body[data-modal-open]{overflow:hidden}
 .docs-page .section-head{margin-bottom:clamp(22px,3vw,32px)}
 .docs-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 26px}
 .docs-search{
-  flex:1 1 280px;display:flex;align-items:center;gap:9px;height:44px;padding:0 15px;
+  flex:0 1 420px;width:100%;max-width:420px;display:flex;align-items:center;gap:9px;height:44px;padding:0 15px;
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);
   color:var(--muted);transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
 }
