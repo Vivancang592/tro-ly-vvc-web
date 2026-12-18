@@ -145,7 +145,6 @@
                                 Tải extension (.zip)
                             </a>
                         </div>
-                        <p class="dl-hint">Cài thủ công bằng <strong>Load unpacked</strong>; cần bật Developer mode trong trình duyệt.</p>
 
                         @if ($latestExtension->sha256)
                             <div class="dl-sha">

@@ -729,7 +729,6 @@ body.embed [data-modal-panel] .btn{min-height:38px;font-size:.86rem}
 .dl-text-link:hover{color:var(--primary)}
 .dl-text-link svg{width:15px;height:15px;transition:transform .2s var(--ease)}
 .dl-text-link:hover svg{transform:translateX(3px)}
-.dl-hint{margin-top:-3px;font-size:.8rem;line-height:1.55;color:var(--muted)}
 
 .dl-sha{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
 .dl-sha-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
