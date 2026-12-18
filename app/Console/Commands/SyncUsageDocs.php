@@ -100,6 +100,8 @@ class SyncUsageDocs extends Command
             }
 
             $markdown = (string) file_get_contents($path);
+            // Trang chi tiết đã hiển thị tiêu đề bài; bỏ dòng H1 đầu tệp để không lặp tiêu đề.
+            $markdown = preg_replace('/\A\s*#\s+[^\n]+\n+/u', '', $markdown) ?? $markdown;
             $html = Str::markdown($markdown, [
                 'html_input' => 'strip',
                 'allow_unsafe_links' => false,
