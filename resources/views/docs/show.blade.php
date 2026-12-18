@@ -48,9 +48,9 @@
                     <header class="docs-article-head">
                         <h1>{{ $doc->title }}</h1>
                         <p class="docs-article-meta">
-                            {{ $doc->section }}
-                            @if ($position) · Bài {{ $position }}/{{ $allDocs->count() }} @endif
-                            @if ($doc->updated_at) · Cập nhật {{ $doc->updated_at->format('d/m/Y') }} @endif
+                            <strong>{{ $doc->section }}</strong>
+                            @if ($position) <span>· Bài {{ $position }}/{{ $allDocs->count() }}</span> @endif
+                            @if ($doc->updated_at) <span>· Cập nhật {{ $doc->updated_at->format('d/m/Y') }}</span> @endif
                         </p>
                     </header>
 
@@ -63,16 +63,10 @@
                     @if ($previousDoc || $nextDoc)
                         <nav class="docs-pager" aria-label="Điều hướng tài liệu">
                             @if ($previousDoc)
-                                <a class="prev" href="{{ route('docs.show', $previousDoc) }}">
-                                    <small>← Bài trước</small>
-                                    <strong>{{ $previousDoc->title }}</strong>
-                                </a>
+                                <a class="prev" href="{{ route('docs.show', $previousDoc) }}">← Bài trước</a>
                             @endif
                             @if ($nextDoc)
-                                <a class="next" href="{{ route('docs.show', $nextDoc) }}">
-                                    <small>Bài sau →</small>
-                                    <strong>{{ $nextDoc->title }}</strong>
-                                </a>
+                                <a class="next" href="{{ route('docs.show', $nextDoc) }}">Bài sau →</a>
                             @endif
                         </nav>
                     @endif

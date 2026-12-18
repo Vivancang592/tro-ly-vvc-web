@@ -47,12 +47,10 @@
                                         $excerpt = \Illuminate\Support\Str::limit($plain, 155);
                                     @endphp
                                     <a class="docs-row" href="{{ route('docs.show', $doc) }}" data-doc-card data-search-text="{{ $doc->title.' '.$plain }}">
-                                        <span class="docs-row-text">
-                                            <strong>{{ $doc->title }}</strong>
-                                            @if ($excerpt)
-                                                <span>{{ $excerpt }}</span>
-                                            @endif
-                                        </span>
+                                        <strong class="docs-row-title">{{ $doc->title }}</strong>
+                                        @if ($excerpt)
+                                            <span class="docs-row-desc">{{ $excerpt }}</span>
+                                        @endif
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M5 12h14M13 6l6 6-6 6"/>
                                         </svg>
