@@ -35,6 +35,7 @@ COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-
 
 say "4/5 Cập nhật cơ sở dữ liệu, tài nguyên quản trị và cache"
 php artisan migrate --force --ansi
+php artisan docs:sync --ansi
 [ -e public/storage ] || php artisan storage:link >/dev/null 2>&1 || true
 php artisan filament:assets >/dev/null 2>&1 || true
 php artisan config:cache --ansi

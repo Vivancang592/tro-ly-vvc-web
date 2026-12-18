@@ -44,7 +44,7 @@ Script tự làm hết các bước cài đặt, bạn **không cần gõ lại*
 1. Kiểm tra PHP ≥ 8.2, composer, git.
 2. `composer install --no-dev --optimize-autoloader`.
 3. Tạo `.env` từ `.env.example` và sinh `APP_KEY` — **dừng lại chờ** bạn mở `.env` (`nano .env`) điền `APP_URL=https://vvc.ai.vn`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` rồi lưu và nhấn Enter.
-4. `php artisan migrate --force` tạo các bảng dữ liệu.
+4. `php artisan migrate --force` tạo các bảng dữ liệu, sau đó `php artisan docs:sync` nạp sẵn bộ tài liệu hướng dẫn sử dụng vào `/docs`.
 5. `php artisan storage:link` và `php artisan filament:assets` (tài nguyên CSS/JS/font của giao diện quản trị).
 6. `php artisan config:cache`, `route:cache`, `view:cache`.
 7. Cấp quyền ghi cho user `www` trên `storage/`, `bootstrap/cache/` (khi chạy bằng root).
@@ -68,18 +68,40 @@ cd /www/wwwroot/vvc.ai.vn
 bash update.sh
 ```
 
-`update.sh` kiểm tra thay đổi cục bộ (có thì dừng) → `git pull --ff-only` → `composer install --no-dev` → `migrate --force` → làm mới `filament:assets` + cache. Không cần chạy thêm lệnh nào khác.
+`update.sh` kiểm tra thay đổi cục bộ (có thì dừng) → `git pull --ff-only` → `composer install --no-dev` → `migrate --force` → `docs:sync` → làm mới `filament:assets` + cache. Không cần chạy thêm lệnh nào khác. Lệnh `php artisan docs:sync` đồng bộ các tệp `resources/usage-docs/*.md` vào bảng `docs` (xuất bản tài liệu mới/cập nhật nội dung theo slug).
 
 ## 5. Kiểm tra sau khi lên
 
 Mở lần lượt và xác nhận từng mục:
 
 - `/` — trang chủ hiển thị đúng, ảnh và CSS tải được
-- `/tai-ve` — có nút tải; bấm tải thử và kiểm tra file tải về đúng dung lượng
-- `/blog`, `/docs`, `/uu-dai` — danh sách hiển thị, mở được một bài/trang chi tiết
+- `/tai-ve` — có nút tải ứng dụng; bấm tải thử và kiểm tra file tải về đúng dung lượng
+- `/tai-ve#extension` — mục Extension trình duyệt hiện phiên bản, nút tải `.zip`, mã SHA-256 và 3 bước cài; bấm tải thử và kiểm tra zip có `manifest.json` ở gốc
+- `/blog`, `/docs`, `/uu-dai` — danh sách hiển thị, mở được một bài/trang chi tiết; `/docs` có các tài liệu hướng dẫn sử dụng (3 nhóm Bắt đầu / Sử dụng / Hỗ trợ) sau khi chạy `php artisan docs:sync`
 - `/app/uu-dai?theme=dark` — bản nhúng hiển thị nền tối, không có header/footer
 - `/api/phien-ban` — trả về JSON có `version`, `download_url`, `sha256`
+- `/api/tien-ich` — trả về JSON extension có `version`, `download_url`, `sha256`, `min_browser` (404 nếu chưa đăng extension)
+- `/api/goi-gpu` — trả về JSON gói GPU có `version`, `download_url`, `sha256`, `size_bytes` (404 nếu chưa đăng gói GPU)
 - `/admin` — đăng nhập được, các mục Bài viết / Chuyên mục / Tài liệu / Phiên bản / Sản phẩm liên kết / Cài đặt mở được (đường dẫn quản trị có thể đổi trong **Cài đặt → Bảo mật**, mặc định vẫn là `admin`; `robots.txt` và sitemap tự cập nhật theo)
+
+### Phát hành extension trình duyệt
+
+1. Tạo zip extension: `python desktop/packaging/build_release.py` (hoặc gọi riêng `zip_extension` nếu không muốn build lại app) → tệp `desktop/packaging/release/TroLyVvc-extension-<version>.zip`, lấy version từ `ai-assistant-extension/manifest.json` (hiện `0.5.9`), không gồm `tests/`, `__pycache__`, tệp ẩn.
+2. Vào **Admin → Phiên bản → Tạo**, chọn **Loại phát hành = Extension trình duyệt**, nhập phiên bản trùng với `manifest.json` (ví dụ `0.5.9`), tải lên tệp `.zip`, có thể đặt `Hệ điều hành / trình duyệt tối thiểu` = `Chrome/Edge 116+`, bật **Xuất bản** rồi lưu.
+3. Kiểm tra `/tai-ve#extension`, nút tải `/tai-extension/0.5.9` (tên tệp tải về `TroLyVvc-extension-0.5.9.zip`) và `/api/tien-ich`.
+4. Số phiên bản của ứng dụng và extension độc lập nhau; chỉ cần duy nhất trong cùng loại. Updating code lần đầu cần chạy `php artisan migrate --force` để có cột `releases.type`.
+
+### Phát hành gói GPU (PyTorch CUDA) cho trang Tạo giọng đọc
+
+1. Tạo gói (chạy bằng Python/venv đã cài `torch==2.8.0+cu128`, `torchaudio==2.8.0+cu128`, `transformers==4.57.6`, `safetensors==0.7.0`):
+   ```bash
+   python desktop/packaging/build_gpu_pack.py --version 1.0.0
+   ```
+   Kết quả: `desktop/packaging/release/TroLyVvc-gpu-cuda128-1.0.0.zip` (~3 GB) và tệp `.sha256` đi kèm.
+2. Trước khi upload, nâng giới hạn PHP/Nginx trên VPS: `upload_max_filesize` và `post_max_size` ≥ 4G, `client_max_body_size 4G;`, `max_execution_time`/timeout đủ lớn để upload và tải gói.
+3. Vào **Admin → Phiên bản → Tạo**, chọn **Loại phát hành = Gói GPU**, nhập phiên bản trùng với `--version` (ví dụ `1.0.0`), tải lên tệp `.zip`, có thể ghi `Hệ điều hành / trình duyệt tối thiểu` = `Windows 10/11 64-bit · NVIDIA CUDA`, bật **Xuất bản** rồi lưu.
+4. Kiểm tra `GET /api/goi-gpu` trả `version`, `download_url` (`/tai-goi-gpu/1.0.0`), `size_bytes`, `sha256`; tải thử một đoạn để chắc chắn file không bị giới hạn kích thước.
+5. App tải gói qua API này khi người dùng chọn GPU trong trang **Tạo giọng đọc**; không cần phát hành lại bộ cài app khi chỉ đổi gói GPU (trừ khi đổi định dạng).
 - Mở trên điện thoại thật, thử cả nút chuyển sáng/tối
 - Chạy Lighthouse (Chrome DevTools) và xác nhận không có lỗi nghiêm trọng về trợ năng
 

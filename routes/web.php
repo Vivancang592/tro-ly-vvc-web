@@ -13,9 +13,15 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/tai-ve', [DownloadController::class, 'index'])->name('download');
-Route::get('/tai/{release:version}', [DownloadController::class, 'file'])
+Route::get('/tai/{version}', [DownloadController::class, 'file'])
     ->middleware('throttle:20,1')
     ->name('download.file');
+Route::get('/tai-extension/{version}', [DownloadController::class, 'extensionFile'])
+    ->middleware('throttle:20,1')
+    ->name('download.extension');
+Route::get('/tai-goi-gpu/{version}', [DownloadController::class, 'gpuFile'])
+    ->middleware('throttle:20,1')
+    ->name('download.gpu');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.show');

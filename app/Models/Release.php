@@ -9,7 +9,21 @@ use Illuminate\Support\Facades\Storage;
 
 class Release extends Model
 {
+    public const TYPE_APP = 'app';
+
+    public const TYPE_EXTENSION = 'extension';
+
+    public const TYPE_GPU = 'gpu';
+
+    /** @var array<string, string> */
+    public const TYPE_LABELS = [
+        self::TYPE_APP => 'Ứng dụng Windows',
+        self::TYPE_EXTENSION => 'Extension trình duyệt',
+        self::TYPE_GPU => 'Gói GPU',
+    ];
+
     protected $fillable = [
+        'type',
         'version',
         'title',
         'notes',
@@ -19,6 +33,10 @@ class Release extends Model
         'min_os',
         'is_published',
         'published_at',
+    ];
+
+    protected $attributes = [
+        'type' => self::TYPE_APP,
     ];
 
     protected function casts(): array
@@ -69,9 +87,14 @@ class Release extends Model
             ->where('published_at', '<=', now());
     }
 
-    public static function latestPublished(): ?self
+    public function scopeOfType(Builder $query, string $type): Builder
     {
-        return static::published()->orderByDesc('published_at')->first();
+        return $query->where('type', $type);
+    }
+
+    public static function latestPublished(string $type = self::TYPE_APP): ?self
+    {
+        return static::published()->ofType($type)->orderByDesc('published_at')->first();
     }
 
     public function getSizeMbAttribute(): string

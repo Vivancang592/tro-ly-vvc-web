@@ -107,6 +107,7 @@ read -r -p "Nhấn Enter khi đã sửa xong .env..." _
 
 say "4/7 Tạo bảng dữ liệu (php artisan migrate --force)"
 php artisan migrate --force --ansi
+php artisan docs:sync --ansi
 
 say "5/7 Liên kết thư mục lưu trữ và tài nguyên giao diện quản trị"
 php artisan storage:link >/dev/null 2>&1 || true

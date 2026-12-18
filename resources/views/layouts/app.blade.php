@@ -187,7 +187,7 @@
                 </div>
 
                 <div data-bottom>
-                    <span>&copy; {{ date('Y') }} {{ $siteName }}</span>
+                    <span>&copy; {{ date('Y') }} {{ $siteName }} — Vi Văn Cáng</span>
                     <span>Trang web có chứa liên kết tiếp thị.</span>
                 </div>
             </div>

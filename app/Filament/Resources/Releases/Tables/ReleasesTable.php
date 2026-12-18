@@ -2,11 +2,13 @@
 
 namespace App\Filament\Resources\Releases\Tables;
 
+use App\Models\Release;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 
@@ -17,6 +19,11 @@ class ReleasesTable
         return $table
             ->defaultSort('published_at', 'desc')
             ->columns([
+                TextColumn::make('type')
+                    ->label('Loại')
+                    ->formatStateUsing(fn (?string $state): string => Release::TYPE_LABELS[$state] ?? (string) $state)
+                    ->badge()
+                    ->sortable(),
                 TextColumn::make('version')
                     ->label('Phiên bản')
                     ->searchable()
@@ -41,6 +48,9 @@ class ReleasesTable
                     ->sortable(),
             ])
             ->filters([
+                SelectFilter::make('type')
+                    ->label('Loại')
+                    ->options(Release::TYPE_LABELS),
                 TernaryFilter::make('is_published')
                     ->label('Xuất bản'),
             ])
