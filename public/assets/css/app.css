@@ -589,10 +589,38 @@ strong{font-weight:700;color:var(--text)}
   border-radius:var(--r-md);color:var(--muted);font-size:.95rem;
 }
 
-/* ---------- 22. Trang nhúng trong app (cùng giao diện trang web) ---------- */
-body.embed{padding:18px clamp(14px,2.2vw,28px) 28px;background:var(--bg)}
+/* ---------- 22. Trang nhúng trong app (cùng giao diện trang web, thu gọn tỉ lệ) ---------- */
+body.embed{padding:14px clamp(12px,1.8vw,22px) 24px;background:var(--bg)}
 body.embed .section{padding:0}
-body.embed .section-head{margin-bottom:clamp(22px,3vw,34px)}
+body.embed .section-head{margin-bottom:20px}
+body.embed .section-head h1{font-size:clamp(1.45rem,2.4vw,1.95rem);line-height:1.22}
+body.embed .section-head p{font-size:.92rem}
+body.embed .section-head [data-note]{margin-top:8px;font-size:.78rem}
+body.embed [data-shop-tabs]{gap:8px;margin-bottom:16px}
+body.embed [data-shop-tabs] .chip{min-height:34px;padding:0 14px;font-size:.82rem}
+body.embed [data-shop-filters]{gap:10px;padding:12px 12px 14px;margin-bottom:16px}
+body.embed [data-shop-field]{gap:5px}
+body.embed [data-shop-field] > span{font-size:.68rem;letter-spacing:.06em}
+body.embed [data-shop-trigger]{min-height:36px;padding:0 12px;font-size:.82rem;gap:6px}
+body.embed [data-shop-trigger] > svg{width:15px;height:15px}
+body.embed [data-shop-menu]{padding:5px;max-height:280px}
+body.embed [data-shop-option]{min-height:34px;padding:0 10px;font-size:.82rem}
+body.embed [data-shop-search]{min-height:34px;margin-bottom:4px}
+body.embed [data-shop-search] input{font-size:.82rem}
+body.embed [data-shop-count]{margin-bottom:14px;padding:5px 12px;font-size:.78rem}
+body.embed [data-type-head]{font-size:clamp(1.1rem,1.8vw,1.35rem);padding-bottom:8px;margin-bottom:14px}
+body.embed [data-group-head]{font-size:.85rem;margin-bottom:10px}
+body.embed [data-group]{margin-bottom:22px}
+body.embed .grid{gap:16px}
+body.embed .product-card [data-body]{gap:8px;padding:14px}
+body.embed .product-card h3,
+body.embed .product-card h4{font-size:.95rem}
+body.embed .product-card p{font-size:.84rem}
+body.embed .product-card .btn{min-height:36px;padding:0 14px;font-size:.82rem}
+body.embed [data-modal-panel]{max-width:460px;padding:20px;gap:12px}
+body.embed [data-modal-panel] h2{font-size:1.2rem}
+body.embed [data-modal-panel] p{font-size:.88rem}
+body.embed [data-modal-panel] .btn{min-height:38px;font-size:.86rem}
 
 /* ---------- 23. Liên kết bỏ qua ---------- */
 [data-skip]{
