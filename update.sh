@@ -37,6 +37,10 @@ say "4/5 Cập nhật cơ sở dữ liệu, tài nguyên quản trị và cache"
 php artisan migrate --force --ansi
 php artisan docs:sync --ansi
 [ -e public/storage ] || php artisan storage:link >/dev/null 2>&1 || true
+mkdir -p storage/app/private/releases
+if [ ! -e public/downloads ] || [ -L public/downloads ]; then
+  ln -sfn "$(pwd)/storage/app/private/releases" "$(pwd)/public/downloads"
+fi
 php artisan filament:assets >/dev/null 2>&1 || true
 php artisan config:cache --ansi
 php artisan route:cache --ansi

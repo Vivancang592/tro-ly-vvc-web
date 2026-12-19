@@ -111,6 +111,10 @@ php artisan docs:sync --ansi
 
 say "5/7 Liên kết thư mục lưu trữ và tài nguyên giao diện quản trị"
 php artisan storage:link >/dev/null 2>&1 || true
+mkdir -p storage/app/private/releases
+if [ ! -e public/downloads ] || [ -L public/downloads ]; then
+  ln -sfn "$(pwd)/storage/app/private/releases" "$(pwd)/public/downloads"
+fi
 php artisan filament:assets >/dev/null 2>&1 || true
 
 say "6/7 Tối ưu cache"
