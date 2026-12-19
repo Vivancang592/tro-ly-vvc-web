@@ -27,7 +27,6 @@
     $supportAccountName = $embed ? null : \App\Models\Setting::get('bank_account_name');
     $supportEnabled = $supportBankBin && $supportAccount && $supportAccountName;
     if ($supportEnabled) {
-        $supportBankName = \App\Support\VietQr::bankName($supportBankBin);
         $supportNote = \App\Models\Setting::get('bank_transfer_note') ?: 'Ủng hộ Trợ Lý Vvc';
         $supportQrSvg = \App\Support\VietQr::svg(\App\Support\VietQr::payload($supportBankBin, $supportAccount, $supportAccountName, $supportNote));
     }
@@ -213,27 +212,6 @@
                         <div data-support-qr>{!! $supportQrSvg !!}</div>
                         <p data-support-hint>Quét mã bằng ứng dụng ngân hàng bất kỳ (VietQR) để chuyển khoản ủng hộ.</p>
                     @endif
-                    <dl data-support-info>
-                        <div>
-                            <dt>Ngân hàng</dt>
-                            <dd>{{ $supportBankName }}</dd>
-                        </div>
-                        <div>
-                            <dt>Số tài khoản</dt>
-                            <dd>
-                                {{ $supportAccount }}
-                                <button type="button" data-copy="{{ $supportAccount }}">Sao chép</button>
-                            </dd>
-                        </div>
-                        <div>
-                            <dt>Chủ tài khoản</dt>
-                            <dd>{{ mb_strtoupper($supportAccountName) }}</dd>
-                        </div>
-                        <div>
-                            <dt>Nội dung</dt>
-                            <dd>{{ $supportNote }}</dd>
-                        </div>
-                    </dl>
                 </div>
             </div>
         @endif
